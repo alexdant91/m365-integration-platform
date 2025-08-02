@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom font import */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Base styles */
+@layer base {
+    :root {
+        --background: 255 255 255;
+        --foreground: 0 0 0;
+        --primary: 0 120 212;
+        --primary-foreground: 255 255 255;
+        --secondary: 64 224 208;
+        --secondary-foreground: 0 0 0;
+        --accent: 249 115 22;
+        --accent-foreground: 255 255 255;
+        --muted: 245 245 245;
+        --muted-foreground: 100 100 100;
+        --border: 229 229 229;
+        --input: 255 255 255;
+        --ring: 0 120 212;
+    }
+
+    .dark {
+        --background: 18 18 18;
+        --foreground: 255 255 255;
+        --primary: 0 120 212;
+        --primary-foreground: 255 255 255;
+        --secondary: 64 224 208;
+        --secondary-foreground: 0 0 0;
+        --accent: 249 115 22;
+        --accent-foreground: 255 255 255;
+        --muted: 38 38 38;
+        --muted-foreground: 160 160 160;
+        --border: 51 51 51;
+        --input: 38 38 38;
+        --ring: 0 120 212;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+/* Component styles */
+@layer components {
+    /* Microsoft-style button */
+    .btn-ms {
+        @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-ms-primary {
+        @apply btn-ms bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+    }
+
+    .btn-ms-secondary {
+        @apply btn-ms bg-gray-100 text-gray-900 hover:bg-gray-200 focus:ring-gray-500;
+    }
+
+    .btn-ms-ghost {
+        @apply btn-ms bg-transparent hover:bg-gray-100 focus:ring-gray-500;
+    }
+
+    /* Card styles */
+    .card-ms {
+        @apply bg-white rounded-lg shadow-ms hover:shadow-ms-hover transition-shadow duration-200;
+    }
+
+    /* Input styles */
+    .input-ms {
+        @apply block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm;
+    }
+
+    /* Sidebar navigation */
+    .nav-item {
+        @apply flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors duration-150;
+    }
+
+    .nav-item-active {
+        @apply bg-primary-100 text-primary-700;
+    }
+
+    .nav-item-inactive {
+        @apply text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+    }
+
+    /* Office app colors */
+    .office-word {
+        @apply bg-office-word text-white;
+    }
+
+    .office-excel {
+        @apply bg-office-excel text-white;
+    }
+
+    .office-powerpoint {
+        @apply bg-office-powerpoint text-white;
+    }
+
+    .office-onenote {
+        @apply bg-office-onenote text-white;
+    }
+
+    /* Loading states */
+    .skeleton {
+        @apply animate-pulse bg-gray-200 rounded;
+    }
+
+    /* Scrollbar styles */
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(203 213 225) transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: rgb(203 213 225);
+        border-radius: 3px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(148 163 184);
+    }
+}
+
+/* Utility styles */
+@layer utilities {
+    /* Text selection */
+    .text-selection {
+        @apply selection:bg-primary-200 selection:text-primary-900;
+    }
+
+    /* Focus visible */
+    .focus-visible-ring {
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+    }
+
+    /* Animation delays */
+    .animation-delay-100 {
+        animation-delay: 100ms;
+    }
+
+    .animation-delay-200 {
+        animation-delay: 200ms;
+    }
+
+    .animation-delay-300 {
+        animation-delay: 300ms;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-primary-600 to-secondary-500 bg-clip-text text-transparent;
+    }
+
+    /* Glass morphism */
+    .glass {
+        @apply bg-white/80 backdrop-blur-lg;
+    }
+
+    .glass-dark {
+        @apply bg-gray-900/80 backdrop-blur-lg;
+    }
+
+    /* Microsoft shadow */
+    .shadow-ms {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04),
+            0 16px 68px rgba(0, 0, 0, 0.08);
+    }
+
+    .shadow-ms-hover {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04),
+            0 20px 84px rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* Office Online iframe styles */
+.office-iframe-container {
+    @apply relative w-full h-full min-h-[600px];
+}
+
+.office-iframe {
+    @apply absolute inset-0 w-full h-full border-0;
+}
+
+/* Loading spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Page transitions */
+.page-enter {
+    opacity: 0;
+    transform: translateX(10px);
+}
+
+.page-enter-active {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+    opacity: 1;
+}
+
+.page-exit-active {
+    opacity: 0;
+    transition: opacity 300ms;
+}
+
+/* Print styles */
+@media print {
+    body {
+        @apply text-black bg-white;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
